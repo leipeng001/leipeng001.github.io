@@ -19,10 +19,11 @@
     </a>
     <nav class="desktop-nav" aria-label="主导航">
       <a href="#work">作品</a>
+      <a href="resume.html">简历</a>
       <a href="#about">关于</a>
       <a href="#contact">联系</a>
     </nav>
-    <a class="header-contact" href="#contact">聊聊机会 <span aria-hidden="true">↗</span></a>
+    <a class="header-contact" href="resume.html">查看简历 <span aria-hidden="true">↗</span></a>
     <button class="menu-toggle" type="button" aria-label="打开导航" aria-expanded="false" aria-controls="mobile-nav">
       <span></span><span></span>
     </button>
@@ -30,8 +31,9 @@
 
   <nav id="mobile-nav" class="mobile-nav" aria-label="移动端导航" hidden>
     <a href="#work">作品 <span>01</span></a>
-    <a href="#about">关于 <span>02</span></a>
-    <a href="#contact">联系 <span>03</span></a>
+    <a href="resume.html">简历 <span>02</span></a>
+    <a href="#about">关于 <span>03</span></a>
+    <a href="#contact">联系 <span>04</span></a>
   </nav>
 
   <main id="top">
@@ -98,12 +100,17 @@
             <div class="section-summary reveal">
               <p>陪伴不是记住越多越好，而是在对的时候，给出真正有分寸的回应。</p>
               <p class="muted">回声把聊天、记忆、日记与档案连成一段可以持续生长的关系，让 AI 从“即时回答”走向“长期在场”。</p>
-              <button class="video-link" type="button" data-video="assets/video/echo-preview.mp4" data-title="回声 · 产品预览">
-                <span class="play-icon" aria-hidden="true">▶</span> 观看产品预览 <span class="video-duration">00:14</span>
-              </button>
             </div>
           </div>
         </div>
+
+        <button class="film-card echo-film reveal" type="button" data-video="assets/video/echo-film.mp4" data-title="回声 · 产品影片" aria-label="播放回声产品影片，时长 22 秒">
+          <img src="assets/images/echo-film-poster.jpg" alt="回声产品影片封面" width="1920" height="1080">
+          <span class="film-shade" aria-hidden="true"></span>
+          <span class="film-meta"><span>ECHO / PRODUCT FILM</span><span>00:22</span></span>
+          <span class="film-center" aria-hidden="true"><span class="film-play">▶</span><strong>播放影片</strong><small>一段关于陪伴的日常</small></span>
+          <span class="film-bottom"><strong>回声 · 陪伴，是慢慢长出来的</strong><span>WATCH FILM <i>↗</i></span></span>
+        </button>
 
         <div class="echo-showcase reveal">
           <div class="echo-tabs" role="tablist" aria-label="回声产品功能">
@@ -122,7 +129,7 @@
           </div>
           <div class="echo-screen" id="echo-panel" role="tabpanel" aria-labelledby="tab-chat" tabindex="0">
             <div class="screen-chrome"><span></span><span></span><span></span><em>echo / companion</em></div>
-            <img id="echo-image" src="assets/images/echo-01-chat.webp" alt="回声聊天界面" width="1800" height="1013">
+            <img id="echo-image" src="assets/images/echo-01-chat.webp" alt="回声聊天界面" width="1800" height="1125">
             <span class="screen-caption" id="echo-caption">01 — 聊天</span>
           </div>
         </div>
@@ -144,12 +151,17 @@
             <div class="section-summary reveal">
               <p>生成式视频的难点，不只是出图，而是让角色、资产与流程在整部片子里保持一致。</p>
               <p class="muted">导演台把剧本拆解、角色资产、分镜生产与成片管理放进同一条工作流，让创作从“反复抽卡”变成可追踪的制作过程。</p>
-              <button class="video-link light" type="button" data-video="assets/video/director-preview.mp4" data-title="导演台 · 产品预览">
-                <span class="play-icon" aria-hidden="true">▶</span> 观看产品预览 <span class="video-duration">00:21</span>
-              </button>
             </div>
           </div>
         </div>
+
+        <button class="film-card director-film reveal" type="button" data-video="assets/video/director-film.mp4" data-title="导演台 · 产品影片" aria-label="播放导演台产品影片，时长 25 秒">
+          <img src="assets/images/director-film-poster.jpg" alt="导演台产品影片封面" width="1920" height="1080">
+          <span class="film-shade" aria-hidden="true"></span>
+          <span class="film-meta"><span>DIRECTOR / PRODUCT FILM</span><span>00:25</span></span>
+          <span class="film-center" aria-hidden="true"><span class="film-play">▶</span><strong>播放影片</strong><small>从故事到成片的制作现场</small></span>
+          <span class="film-bottom"><strong>导演台 · 让生成式创作进入工作流</strong><span>WATCH FILM <i>↗</i></span></span>
+        </button>
 
         <div class="director-showcase reveal">
           <div class="director-stage">
@@ -208,8 +220,11 @@
         </div>
         <h2 id="contact-title" class="reveal">一起做点<br><span class="serif-accent">真正有用</span>的东西。</h2>
         <div class="contact-bottom reveal">
-          <p>如果你正在做 AI 产品、创作工具，<br>或只是想聊聊这些想法，欢迎联系我。</p>
-          <a class="contact-button" href="https://github.com/leipeng001" target="_blank" rel="noopener noreferrer">通过 GitHub 联系我 <span aria-hidden="true">↗</span></a>
+          <p>如果你正在做 AI 产品、创作工具，或只是想聊聊这些想法，欢迎联系我。<br>电话 19511809410 · 邮箱 19511809410@163.com</p>
+          <div class="resume-cta-row">
+            <a class="contact-button" href="resume.html">查看简历 <span aria-hidden="true">↗</span></a>
+            <a class="contact-button" href="https://github.com/leipeng001" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+          </div>
         </div>
       </div>
     </section>

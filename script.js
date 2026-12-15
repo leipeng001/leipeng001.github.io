@@ -4,20 +4,22 @@ const progress = document.querySelector('.scroll-progress span');
 const menuToggle = document.querySelector('.menu-toggle');
 const mobileNav = document.querySelector('#mobile-nav');
 
-menuToggle.addEventListener('click', () => {
-  const open = menuToggle.getAttribute('aria-expanded') !== 'true';
-  menuToggle.setAttribute('aria-expanded', String(open));
-  menuToggle.setAttribute('aria-label', open ? '关闭导航' : '打开导航');
-  mobileNav.hidden = !open;
-});
-
-mobileNav.querySelectorAll('a').forEach(link => {
-  link.addEventListener('click', () => {
-    mobileNav.hidden = true;
-    menuToggle.setAttribute('aria-expanded', 'false');
-    menuToggle.setAttribute('aria-label', '打开导航');
+if (menuToggle && mobileNav) {
+  menuToggle.addEventListener('click', () => {
+    const open = menuToggle.getAttribute('aria-expanded') !== 'true';
+    menuToggle.setAttribute('aria-expanded', String(open));
+    menuToggle.setAttribute('aria-label', open ? '关闭导航' : '打开导航');
+    mobileNav.hidden = !open;
   });
-});
+
+  mobileNav.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      mobileNav.hidden = true;
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.setAttribute('aria-label', '打开导航');
+    });
+  });
+}
 
 const revealObserver = new IntersectionObserver(entries => {
   entries.forEach(entry => {
@@ -33,8 +35,8 @@ document.querySelectorAll('.reveal').forEach(element => revealObserver.observe(e
 let ticking = false;
 function updateScroll() {
   const max = document.documentElement.scrollHeight - window.innerHeight;
-  progress.style.width = `${max > 0 ? (window.scrollY / max) * 100 : 0}%`;
-  header.classList.toggle('is-scrolled', window.scrollY > 20);
+  if (progress) progress.style.width = `${max > 0 ? (window.scrollY / max) * 100 : 0}%`;
+  if (header) header.classList.toggle('is-scrolled', window.scrollY > 20);
   ticking = false;
 }
 window.addEventListener('scroll', () => {
@@ -51,6 +53,7 @@ const echoPanel = document.querySelector('#echo-panel');
 const echoCaption = document.querySelector('#echo-caption');
 
 function selectEchoTab(tab, focus = false) {
+  if (!echoImage || !echoPanel || !echoCaption) return;
   echoTabs.forEach(item => {
     const active = item === tab;
     item.classList.toggle('is-active', active);
@@ -89,9 +92,12 @@ const directorThumbs = [...document.querySelectorAll('.director-thumb')];
 const directorImage = document.querySelector('#director-image');
 const directorFile = document.querySelector('#director-file');
 const directorCurrent = document.querySelector('#director-current');
+const directorPrev = document.querySelector('#director-prev');
+const directorNext = document.querySelector('#director-next');
 let directorIndex = 0;
 
 function selectDirector(index) {
+  if (!directorThumbs.length || !directorImage || !directorFile || !directorCurrent) return;
   directorIndex = (index + directorThumbs.length) % directorThumbs.length;
   const thumb = directorThumbs[directorIndex];
   directorImage.style.opacity = '0';
@@ -128,8 +134,8 @@ directorThumbs.forEach((thumb, index) => {
   });
 });
 
-document.querySelector('#director-prev').addEventListener('click', () => selectDirector(directorIndex - 1));
-document.querySelector('#director-next').addEventListener('click', () => selectDirector(directorIndex + 1));
+if (directorPrev) directorPrev.addEventListener('click', () => selectDirector(directorIndex - 1));
+if (directorNext) directorNext.addEventListener('click', () => selectDirector(directorIndex + 1));
 
 const modal = document.querySelector('#video-modal');
 const video = document.querySelector('#preview-video');
@@ -138,16 +144,18 @@ const videoTrigger = document.querySelectorAll('[data-video]');
 let lastFocused;
 
 function openVideo(trigger) {
+  if (!modal || !video || !videoTitle) return;
   lastFocused = trigger;
   videoTitle.textContent = trigger.dataset.title;
   video.src = trigger.dataset.video;
   modal.hidden = false;
   body.classList.add('modal-open');
-  modal.querySelector('[data-close-modal]').focus();
+  modal.querySelector('[data-close-modal]')?.focus();
   video.play().catch(() => {});
 }
 
 function closeVideo() {
+  if (!modal || !video) return;
   video.pause();
   video.removeAttribute('src');
   video.load();
@@ -156,34 +164,39 @@ function closeVideo() {
   if (lastFocused) lastFocused.focus();
 }
 
-videoTrigger.forEach(trigger => trigger.addEventListener('click', () => openVideo(trigger)));
-modal.querySelectorAll('[data-close-modal]').forEach(button => button.addEventListener('click', closeVideo));
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && !modal.hidden) closeVideo();
-  if (event.key === 'Tab' && !modal.hidden) {
-    const focusable = [...modal.querySelectorAll('button, video')];
-    const first = focusable[0];
-    const last = focusable[focusable.length - 1];
-    if (event.shiftKey && document.activeElement === first) {
-      event.preventDefault();
-      last.focus();
-    } else if (!event.shiftKey && document.activeElement === last) {
-      event.preventDefault();
-      first.focus();
-    }
-  }
-});
-
-const navSections = [...document.querySelectorAll('main section[id]')];
-const navLinks = [...document.querySelectorAll('.desktop-nav a')];
-const sectionObserver = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      navLinks.forEach(link => {
-        const active = link.getAttribute('href') === `#${entry.target.id}`;
-        link.style.color = active ? 'var(--orange)' : '';
-      });
+if (modal && video) {
+  videoTrigger.forEach(trigger => trigger.addEventListener('click', () => openVideo(trigger)));
+  modal.querySelectorAll('[data-close-modal]').forEach(button => button.addEventListener('click', closeVideo));
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !modal.hidden) closeVideo();
+    if (event.key === 'Tab' && !modal.hidden) {
+      const focusable = [...modal.querySelectorAll('button, video')];
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (!first || !last) return;
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
     }
   });
-}, { rootMargin: '-25% 0px -60% 0px' });
-navSections.forEach(section => sectionObserver.observe(section));
+}
+
+const navSections = [...document.querySelectorAll('main section[id]')];
+const navLinks = [...document.querySelectorAll('.desktop-nav a')].filter(link => link.getAttribute('href')?.startsWith('#'));
+if (navLinks.length && navSections.length) {
+  const sectionObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(link => {
+          const active = link.getAttribute('href') === `#${entry.target.id}`;
+          link.style.color = active ? 'var(--orange)' : '';
+        });
+      }
+    });
+  }, { rootMargin: '-25% 0px -60% 0px' });
+  navSections.forEach(section => sectionObserver.observe(section));
+}
